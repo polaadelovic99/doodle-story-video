@@ -63,8 +63,8 @@ if "--no-whisper" not in args:
     except ImportError:
         from faster_whisper import WhisperModel
         name = {"turbo": "large-v3-turbo", "large": "large-v3"}.get(model, model)
-        m = WhisperModel(name, device="auto", compute_type="int8")
-        it, _ = m.transcribe(wav, language="ar", word_timestamps=True, initial_prompt=prompt,
+        m = WhisperModel(name, device="auto", compute_type="int8")   # audio passed as array: avoids PyAV decode issues
+        it, _ = m.transcribe(x, language="ar", word_timestamps=True, initial_prompt=prompt,
                              condition_on_previous_text=False, temperature=0.0)
         for s in it:
             segs.append((s.start, s.end, s.text, [(wd.start, wd.end, wd.word) for wd in (s.words or [])]))
